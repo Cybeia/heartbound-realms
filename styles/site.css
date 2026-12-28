@@ -1,0 +1,465 @@
+/*
+ * Heartbound Realms site styling.
+ *
+ * The shared base already supplies type, cards, buttons and the page shell.
+ * This file adds only what this single-page game home needs: a hero with game
+ * art, the embedded player, the screenshot gallery and the release timeline.
+ */
+
+.hb-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+.hb-jump a {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hb-jump a:hover,
+.hb-jump a:focus-visible {
+  border-color: var(--color-rose);
+  color: var(--color-rose-deep);
+}
+
+/* Hero */
+
+.hb-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hb-hero h1 {
+  margin: 0 0 var(--space-2);
+}
+
+.hb-hero .lede {
+  margin-bottom: var(--space-3);
+}
+
+.hb-actions,
+.hb-player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.hb-hero-art {
+  margin: 0;
+}
+
+.hb-hero-art img,
+.hb-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 22px rgb(47 58 51 / 12%);
+}
+
+.hb-hero-art figcaption,
+.hb-gallery figcaption {
+  margin-top: var(--space-1);
+  color: var(--color-ink-soft);
+  font-size: 0.8rem;
+}
+
+.hb-fine {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+}
+
+/* Stat strip */
+
+.hb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.hb-stat {
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  text-align: center;
+}
+
+.hb-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--color-rose-deep);
+}
+
+.hb-stat span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-soft);
+}
+
+/* Sections */
+
+.hb-section {
+  margin-top: var(--space-3);
+  scroll-margin-top: var(--space-4);
+}
+
+.hb-section h2 {
+  margin-top: 0;
+}
+
+.hb-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.hb-columns h3,
+.hb-section h3 {
+  margin-bottom: var(--space-1);
+}
+
+.hb-section ul,
+.hb-section ol {
+  margin-top: 0;
+  padding-left: 1.2rem;
+}
+
+.hb-section li + li {
+  margin-top: var(--space-1);
+}
+
+/* Embedded player */
+
+.hb-stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 22rem;
+  margin-top: var(--space-3);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: #f9e3ee;
+}
+
+.hb-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hb-stage:fullscreen {
+  aspect-ratio: auto;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background: #2b1a2f;
+}
+
+.hb-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hb-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.hb-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(43 26 47 / 10%), rgb(43 26 47 / 45%));
+}
+
+.hb-poster-label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.2rem;
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: rgb(255 253 246 / 92%);
+  color: var(--color-ink);
+  text-align: center;
+  box-shadow: 0 10px 26px rgb(43 26 47 / 25%);
+}
+
+.hb-poster:hover .hb-poster-label,
+.hb-poster:focus-visible .hb-poster-label {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.hb-poster-label b {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.hb-poster-label small {
+  color: var(--color-ink-soft);
+  font-weight: 700;
+}
+
+/* Tables */
+
+.hb-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.hb-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.hb-table th,
+.hb-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.hb-table thead th {
+  background: color-mix(in srgb, var(--color-petal) 35%, var(--color-surface));
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.hb-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 0.32rem;
+  border: 1px solid var(--color-line);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+}
+
+/* Gallery */
+
+.hb-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.hb-gallery figure {
+  margin: 0;
+}
+
+/* Release timeline */
+
+.hb-releases {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.release {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.release > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.release > summary::-webkit-details-marker {
+  display: none;
+}
+
+.release > summary::before {
+  content: "+";
+  width: 1rem;
+  font-weight: 900;
+  color: var(--color-rose-deep);
+}
+
+.release[open] > summary::before {
+  content: "−";
+}
+
+.release-version {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.release-name {
+  color: var(--color-ink-soft);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.release-count {
+  margin-left: auto;
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.release ul {
+  margin: 0;
+  padding: 0 1.2rem 0.8rem 2.2rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+}
+
+/* News and archive */
+
+.hb-news,
+.hb-archive {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-news li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.hb-news li:last-child {
+  border-bottom: 0;
+}
+
+.hb-news-when {
+  color: var(--color-rose-deep);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hb-news p {
+  margin: 0.15rem 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+}
+
+.hb-archive li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.hb-archive small {
+  display: block;
+  max-width: 42rem;
+  margin-top: 0.2rem;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+}
+
+/* The shared header keeps its brand on one line. This site's key is long
+   ("heartboundrealms"), so let the right-hand cluster wrap instead of
+   pushing the page sideways on a phone. */
+@media (max-width: 35rem) {
+  .header-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 100%;
+    row-gap: var(--space-1);
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-name {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 52rem) {
+  .hb-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hb-hero-art {
+    order: -1;
+  }
+
+  .hb-news li {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .hb-stage {
+    min-height: 18rem;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
