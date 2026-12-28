@@ -1,0 +1,136 @@
+/* Style 07 - Paper Cutout / Felt Craft
+   Layered cardstock, stitched edges, buttons and a soft top-left light. */
+html[data-art-style="paper-cutout"] {
+  --pc-kraft: #C9A27E;
+  --pc-pink: #F4A6B5;
+  --pc-mint: #A9DABB;
+  --pc-butter: #F9E2A0;
+  --pc-lilac: #CDB4F6;
+  --pc-thread: #FFF6EC;
+  --pc-ink: #4b3a44;
+}
+
+html[data-art-style="paper-cutout"] body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--pc-ink);
+  background-color: #f3ecfb;
+  background-image:
+    radial-gradient(rgb(75 58 68 / 6%) 0.8px, transparent 1px),
+    radial-gradient(50rem 30rem at 100% 0%, rgb(205 180 246 / 40%), transparent 60%),
+    radial-gradient(44rem 26rem at 0% 100%, rgb(169 218 187 / 30%), transparent 58%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+}
+
+html[data-art-style="paper-cutout"] h1,
+html[data-art-style="paper-cutout"] h2,
+html[data-art-style="paper-cutout"] h3,
+html[data-art-style="paper-cutout"] h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: var(--pc-ink);
+}
+
+html[data-art-style="paper-cutout"] .topbar {
+  background: var(--pc-thread);
+  border: 2px dashed rgb(75 58 68 / 40%);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgb(201 162 126 / 55%), 0 8px 18px rgb(75 58 68 / 14%);
+}
+
+html[data-art-style="paper-cutout"] .brand p,
+html[data-art-style="paper-cutout"] .soft,
+html[data-art-style="paper-cutout"] .message {
+  color: #6f5a64;
+}
+
+html[data-art-style="paper-cutout"] .pill,
+html[data-art-style="paper-cutout"] .pad,
+html[data-art-style="paper-cutout"] .close,
+html[data-art-style="paper-cutout"] .big-card,
+html[data-art-style="paper-cutout"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: var(--pc-butter);
+  color: var(--pc-ink);
+  border: 2px dashed rgb(75 58 68 / 42%);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgb(201 162 126 / 65%), 0 5px 10px rgb(75 58 68 / 12%);
+  font-weight: 800;
+}
+html[data-art-style="paper-cutout"] .pill:nth-child(3n) { transform: rotate(-1.2deg); }
+html[data-art-style="paper-cutout"] .pill:nth-child(4n) { transform: rotate(0.8deg); }
+html[data-art-style="paper-cutout"] .pill.primary { background: var(--pc-pink); }
+html[data-art-style="paper-cutout"] .pill.dash { background: var(--pc-mint); }
+html[data-art-style="paper-cutout"] .pill:hover,
+html[data-art-style="paper-cutout"] .pad:hover,
+html[data-art-style="paper-cutout"] .big-card:hover {
+  transform: translateY(-2px) rotate(-0.6deg);
+  box-shadow: 0 5px 0 rgb(201 162 126 / 65%), 0 9px 16px rgb(75 58 68 / 16%);
+}
+
+html[data-art-style="paper-cutout"] .hud {
+  background: var(--pc-thread);
+  border: 2px dashed rgb(75 58 68 / 38%);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 rgb(201 162 126 / 50%), 0 8px 16px rgb(75 58 68 / 12%);
+}
+html[data-art-style="paper-cutout"] .hud-label { color: #7a6570; }
+html[data-art-style="paper-cutout"] .hud-cell strong { color: var(--pc-ink); }
+
+html[data-art-style="paper-cutout"] .panel,
+html[data-art-style="paper-cutout"] .big-card,
+html[data-art-style="paper-cutout"] .hub-card,
+html[data-art-style="paper-cutout"] .board,
+html[data-art-style="paper-cutout"] .board-section,
+html[data-art-style="paper-cutout"] .level-grid,
+html[data-art-style="paper-cutout"] .dialog,
+html[data-art-style="paper-cutout"] .reward-card,
+html[data-art-style="paper-cutout"] .rec-item {
+  background: var(--pc-thread);
+  border: 2px dashed rgb(75 58 68 / 34%);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgb(201 162 126 / 50%), 0 10px 20px rgb(75 58 68 / 12%);
+}
+
+html[data-art-style="paper-cutout"] .overlay {
+  background: rgb(75 58 68 / 30%);
+}
+
+html[data-art-style="paper-cutout"] .bar {
+  border: 2px dashed rgb(75 58 68 / 35%);
+  background: var(--pc-thread);
+  border-radius: 999px;
+}
+html[data-art-style="paper-cutout"] .bar > div {
+  background: repeating-linear-gradient(45deg, var(--pc-mint) 0 6px, #c4ecd1 6px 12px);
+}
+
+html[data-art-style="paper-cutout"] .footer { color: #7a6570; }
+
+html[data-art-style="paper-cutout"] :focus-visible {
+  outline: 3px dashed var(--pc-pink);
+  outline-offset: 3px;
+}
+
+html[data-art-style="paper-cutout"] .art-bit {
+  background: var(--pc-pink);
+  border: 2px dashed rgb(75 58 68 / 30%);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgb(75 58 68 / 14%);
+}
+html[data-art-style="paper-cutout"] .art-bit:nth-child(2n) { background: var(--pc-mint); }
+html[data-art-style="paper-cutout"] .art-bit:nth-child(3n) { background: var(--pc-butter); }
+html[data-art-style="paper-cutout"] .art-bit:nth-child(4n) { background: var(--pc-lilac); }
+
+html[data-art-style="paper-cutout"] .art-hint-toggle {
+  background: var(--pc-butter);
+  color: var(--pc-ink);
+  border: 2px dashed rgb(75 58 68 / 42%);
+  box-shadow: 0 3px 0 rgb(201 162 126 / 65%);
+}
+html[data-art-style="paper-cutout"] .art-hint-panel {
+  background: var(--pc-thread);
+  color: var(--pc-ink);
+  border: 2px dashed rgb(75 58 68 / 38%);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgb(201 162 126 / 50%);
+}
+html[data-art-style="paper-cutout"] .art-hint-style { color: #8a5a6a; }
