@@ -1,0 +1,150 @@
+/*
+ * ART STYLE LAYER - shared base
+ * -------------------------------------------------------------------------
+ * Loaded after each game's own stylesheet. It never changes layout or game
+ * logic: it only re-skins the UI shell and adds the hint panel, decorations
+ * and motion described in the Unni art-style bible.
+ *
+ * One style file is loaded per game (see map.json), and that file keys its
+ * rules off html[data-art-style="..."]. This base file holds what every
+ * style shares: the local fonts, the hint button and panel, the decoration
+ * layer and the reduced-motion contract.
+ */
+
+/* ---------- self-hosted type (same files the main site uses) ------------- */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito-variable-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/fonts/caveat-500-normal-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- decoration layer -------------------------------------------- */
+/* Small, sparse foreground sparkles. Pointer-events none, aria-hidden, and
+   removed entirely for visitors who ask for less motion. */
+.art-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.art-bit {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--size, 10px);
+  height: var(--size, 10px);
+  opacity: 0.5;
+  animation: art-drift var(--speed, 11s) ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.7s);
+}
+@keyframes art-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(6px, -18px, 0) rotate(12deg); }
+}
+
+/* ---------- hint button + panel ----------------------------------------- */
+.art-hint-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 61;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgb(74 43 82 / 22%);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.art-hint-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgb(74 43 82 / 28%); }
+@keyframes art-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.art-hint-toggle .art-hint-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  font-weight: 900;
+}
+.art-hint-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 62;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(68vh, 520px);
+  overflow: auto;
+  padding: 16px 18px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  box-shadow: 0 18px 44px rgb(74 43 82 / 30%);
+}
+.art-hint-panel[hidden] { display: none; }
+.art-hint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.art-hint-head strong { font-size: 1.05rem; }
+.art-hint-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.art-hint-style {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.art-hint-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; }
+.art-hint-list li::marker { opacity: 0.6; }
+.art-hint-foot { margin: 10px 0 0; font-size: 0.78rem; opacity: 0.72; }
+
+/* ---------- motion + colour preferences ---------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .art-scene { display: none !important; }
+  .art-bit { animation: none !important; }
+  .art-hint-toggle { transition: none; }
+}
+@media (forced-colors: active) {
+  .art-hint-toggle, .art-hint-panel { border: 1px solid CanvasText; }
+}
