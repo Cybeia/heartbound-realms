@@ -1,0 +1,140 @@
+/* Style 06 - Watercolor Storybook
+   Soft washes, pencil edges, paper grain and a lot of breathing room. */
+html[data-art-style="watercolor"] {
+  --wc2-rose: #F4B6C2;
+  --wc2-sky: #B7D7EA;
+  --wc2-sage: #B5CDB2;
+  --wc2-butter: #F6E3A8;
+  --wc2-lilac: #CBBBE6;
+  --wc2-pencil: #6C6272;
+}
+
+html[data-art-style="watercolor"] body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--wc2-pencil);
+  background-color: #fffaf4;
+  background-image:
+    radial-gradient(40rem 26rem at 8% -6%, rgb(244 182 194 / 42%), transparent 62%),
+    radial-gradient(36rem 24rem at 104% 4%, rgb(183 215 234 / 38%), transparent 60%),
+    radial-gradient(38rem 24rem at 50% 108%, rgb(181 205 178 / 34%), transparent 60%),
+    radial-gradient(30rem 20rem at 80% 70%, rgb(246 227 168 / 26%), transparent 65%);
+}
+
+html[data-art-style="watercolor"] h1,
+html[data-art-style="watercolor"] h2,
+html[data-art-style="watercolor"] h3,
+html[data-art-style="watercolor"] h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  color: #5a4f62;
+  letter-spacing: 0.005em;
+}
+
+html[data-art-style="watercolor"] .topbar {
+  background: rgb(255 250 244 / 72%);
+  border: 1px solid rgb(108 98 114 / 28%);
+  border-radius: 20px 24px 18px 26px / 24px 18px 26px 20px;
+  box-shadow: 0 8px 22px rgb(108 98 114 / 10%);
+  backdrop-filter: blur(6px);
+}
+
+html[data-art-style="watercolor"] .brand p,
+html[data-art-style="watercolor"] .soft,
+html[data-art-style="watercolor"] .message {
+  color: #7d7284;
+}
+
+html[data-art-style="watercolor"] .pill,
+html[data-art-style="watercolor"] .pad,
+html[data-art-style="watercolor"] .close,
+html[data-art-style="watercolor"] .big-card,
+html[data-art-style="watercolor"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: rgb(255 250 244 / 82%);
+  color: var(--wc2-pencil);
+  border: 1px solid rgb(108 98 114 / 34%);
+  border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px;
+  box-shadow: 0 4px 12px rgb(108 98 114 / 10%);
+  font-weight: 700;
+}
+html[data-art-style="watercolor"] .pill.primary { background: rgb(244 182 194 / 72%); }
+html[data-art-style="watercolor"] .pill.dash { background: rgb(181 205 178 / 72%); }
+html[data-art-style="watercolor"] .pill:hover,
+html[data-art-style="watercolor"] .pad:hover,
+html[data-art-style="watercolor"] .big-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(108 98 114 / 14%);
+}
+
+html[data-art-style="watercolor"] .hud {
+  background: rgb(255 250 244 / 74%);
+  border: 1px solid rgb(108 98 114 / 26%);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgb(108 98 114 / 9%);
+}
+html[data-art-style="watercolor"] .hud-label { color: #857a8b; }
+html[data-art-style="watercolor"] .hud-cell strong { color: #5a4f62; }
+
+html[data-art-style="watercolor"] .panel,
+html[data-art-style="watercolor"] .big-card,
+html[data-art-style="watercolor"] .hub-card,
+html[data-art-style="watercolor"] .board,
+html[data-art-style="watercolor"] .board-section,
+html[data-art-style="watercolor"] .level-grid,
+html[data-art-style="watercolor"] .dialog,
+html[data-art-style="watercolor"] .reward-card,
+html[data-art-style="watercolor"] .rec-item {
+  background: rgb(255 250 244 / 86%);
+  border: 1px solid rgb(108 98 114 / 24%);
+  border-radius: 22px 26px 20px 28px / 26px 20px 28px 22px;
+  box-shadow: 0 8px 22px rgb(108 98 114 / 10%);
+}
+
+html[data-art-style="watercolor"] .overlay {
+  background: rgb(108 98 114 / 26%);
+  backdrop-filter: blur(2px);
+}
+
+html[data-art-style="watercolor"] .bar {
+  background: rgb(203 187 230 / 34%);
+  border-radius: 999px;
+}
+html[data-art-style="watercolor"] .bar > div {
+  background: linear-gradient(90deg, var(--wc2-sage), var(--wc2-rose) 60%, var(--wc2-lilac));
+}
+
+html[data-art-style="watercolor"] .footer { color: #857a8b; }
+
+html[data-art-style="watercolor"] :focus-visible {
+  outline: 2px solid #8c7fa0;
+  outline-offset: 3px;
+}
+
+html[data-art-style="watercolor"] .art-bit {
+  background: radial-gradient(circle at 40% 35%, var(--wc2-rose), transparent 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.45;
+}
+html[data-art-style="watercolor"] .art-bit:nth-child(2n) {
+  background: radial-gradient(circle at 40% 35%, var(--wc2-sky), transparent 70%);
+}
+html[data-art-style="watercolor"] .art-bit:nth-child(3n) {
+  background: radial-gradient(circle at 40% 35%, var(--wc2-sage), transparent 70%);
+}
+html[data-art-style="watercolor"] .art-bit:nth-child(4n) {
+  background: radial-gradient(circle at 40% 35%, var(--wc2-butter), transparent 70%);
+}
+
+html[data-art-style="watercolor"] .art-hint-toggle {
+  background: rgb(255 250 244 / 92%);
+  color: var(--wc2-pencil);
+  border: 1px solid rgb(108 98 114 / 34%);
+  box-shadow: 0 6px 16px rgb(108 98 114 / 14%);
+}
+html[data-art-style="watercolor"] .art-hint-panel {
+  background: rgb(255 250 244 / 96%);
+  color: var(--wc2-pencil);
+  border: 1px solid rgb(108 98 114 / 28%);
+  border-radius: 22px 26px 20px 28px / 26px 20px 28px 22px;
+}
+html[data-art-style="watercolor"] .art-hint-style { color: #8a6a76; }
