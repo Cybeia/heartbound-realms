@@ -1,0 +1,147 @@
+/* Style 02 - Pixel Art
+   Chunky squares, a fixed 16-colour palette and stepped shadows. */
+html[data-art-style="pixel-art"] {
+  --px-outline: #2B1F2E;
+  --px-marshmallow: #FFF6EC;
+  --px-bubblegum: #F8A5C2;
+  --px-lavender: #CDB4F6;
+  --px-mint: #B8E6C9;
+  --px-sun: #FFD84D;
+  --px-sky: #BFE3FF;
+  --px-leaf: #9BC59D;
+}
+
+html[data-art-style="pixel-art"] body {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--px-outline);
+  background-color: var(--px-marshmallow);
+  background-image:
+    linear-gradient(45deg, rgb(205 180 246 / 18%) 25%, transparent 25%, transparent 75%, rgb(205 180 246 / 18%) 75%),
+    linear-gradient(45deg, rgb(205 180 246 / 18%) 25%, transparent 25%, transparent 75%, rgb(205 180 246 / 18%) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+html[data-art-style="pixel-art"] h1,
+html[data-art-style="pixel-art"] h2,
+html[data-art-style="pixel-art"] h3,
+html[data-art-style="pixel-art"] h4 {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-weight: 800;
+  color: var(--px-outline);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+html[data-art-style="pixel-art"] .topbar {
+  background: var(--px-marshmallow);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--px-outline);
+}
+
+html[data-art-style="pixel-art"] .brand p,
+html[data-art-style="pixel-art"] .soft,
+html[data-art-style="pixel-art"] .message {
+  color: #5d4a5f;
+}
+
+html[data-art-style="pixel-art"] .pill,
+html[data-art-style="pixel-art"] .pad,
+html[data-art-style="pixel-art"] .close,
+html[data-art-style="pixel-art"] .big-card,
+html[data-art-style="pixel-art"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: var(--px-mint);
+  color: var(--px-outline);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--px-outline);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+html[data-art-style="pixel-art"] .pill.primary { background: var(--px-bubblegum); }
+html[data-art-style="pixel-art"] .pill.dash { background: var(--px-sun); }
+html[data-art-style="pixel-art"] .pill:hover,
+html[data-art-style="pixel-art"] .pad:hover,
+html[data-art-style="pixel-art"] .big-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--px-outline);
+}
+html[data-art-style="pixel-art"] .pill:active,
+html[data-art-style="pixel-art"] .pad:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--px-outline);
+}
+
+html[data-art-style="pixel-art"] .hud {
+  background: var(--px-marshmallow);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--px-outline);
+}
+html[data-art-style="pixel-art"] .hud-label { color: #6b4a6e; }
+html[data-art-style="pixel-art"] .hud-cell strong { color: var(--px-outline); }
+
+html[data-art-style="pixel-art"] .panel,
+html[data-art-style="pixel-art"] .big-card,
+html[data-art-style="pixel-art"] .hub-card,
+html[data-art-style="pixel-art"] .board,
+html[data-art-style="pixel-art"] .board-section,
+html[data-art-style="pixel-art"] .level-grid,
+html[data-art-style="pixel-art"] .dialog,
+html[data-art-style="pixel-art"] .reward-card,
+html[data-art-style="pixel-art"] .rec-item {
+  background: var(--px-marshmallow);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--px-outline);
+}
+
+html[data-art-style="pixel-art"] .overlay {
+  background: rgb(43 31 46 / 55%);
+}
+
+html[data-art-style="pixel-art"] .bar {
+  border: 2px solid var(--px-outline);
+  background: var(--px-marshmallow);
+  border-radius: 0;
+}
+html[data-art-style="pixel-art"] .bar > div {
+  background: repeating-linear-gradient(90deg, var(--px-leaf) 0 8px, var(--px-mint) 8px 16px);
+}
+
+html[data-art-style="pixel-art"] .footer { color: #5d4a5f; }
+
+html[data-art-style="pixel-art"] :focus-visible {
+  outline: 3px solid var(--px-bubblegum);
+  outline-offset: 2px;
+}
+
+html[data-art-style="pixel-art"] .art-bit {
+  background: var(--px-bubblegum);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--px-outline);
+}
+html[data-art-style="pixel-art"] .art-bit:nth-child(2n) { background: var(--px-sun); }
+html[data-art-style="pixel-art"] .art-bit:nth-child(3n) { background: var(--px-lavender); }
+html[data-art-style="pixel-art"] .art-bit:nth-child(4n) { background: var(--px-sky); }
+html[data-art-style="pixel-art"] .art-scene {
+  background-image: repeating-linear-gradient(0deg, rgb(43 31 46 / 5%) 0 1px, transparent 1px 4px);
+}
+
+html[data-art-style="pixel-art"] .art-hint-toggle {
+  background: var(--px-sun);
+  color: var(--px-outline);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--px-outline);
+}
+html[data-art-style="pixel-art"] .art-hint-panel {
+  background: var(--px-marshmallow);
+  color: var(--px-outline);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--px-outline);
+}
+html[data-art-style="pixel-art"] .art-hint-style { color: #6b4a6e; }
