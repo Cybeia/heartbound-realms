@@ -1,0 +1,151 @@
+/* Style 08 - Clay / Plush 3D
+   Soft forms, inset highlights, warm light and squishy shadows. */
+html[data-art-style="clay-plush"] {
+  --cp-cream: #FFF6EC;
+  --cp-pink: #F7C4D6;
+  --cp-lilac: #D9C7FF;
+  --cp-butter: #FFE7A3;
+  --cp-ink: #4A3A50;
+}
+
+html[data-art-style="clay-plush"] body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--cp-ink);
+  background-color: #fff8ee;
+  background-image:
+    radial-gradient(44rem 28rem at 8% -8%, rgb(255 231 163 / 50%), transparent 62%),
+    radial-gradient(40rem 26rem at 104% 6%, rgb(217 199 255 / 45%), transparent 60%),
+    radial-gradient(38rem 24rem at 50% 108%, rgb(247 196 214 / 40%), transparent 60%),
+    linear-gradient(180deg, #fffaf2 0%, #fdf1e6 60%, #f6eefc 100%);
+}
+
+html[data-art-style="clay-plush"] h1,
+html[data-art-style="clay-plush"] h2,
+html[data-art-style="clay-plush"] h3,
+html[data-art-style="clay-plush"] h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: #4a3550;
+}
+
+html[data-art-style="clay-plush"] .topbar {
+  background: linear-gradient(180deg, #fffdf9 0%, #fbeedf 100%);
+  border: 1px solid rgb(180 150 160 / 28%);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 10px 22px rgb(122 85 105 / 16%),
+    0 2px 4px rgb(122 85 105 / 10%);
+}
+
+html[data-art-style="clay-plush"] .brand p,
+html[data-art-style="clay-plush"] .soft,
+html[data-art-style="clay-plush"] .message {
+  color: #7a6578;
+}
+
+html[data-art-style="clay-plush"] .pill,
+html[data-art-style="clay-plush"] .pad,
+html[data-art-style="clay-plush"] .close,
+html[data-art-style="clay-plush"] .big-card,
+html[data-art-style="clay-plush"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: linear-gradient(180deg, #fff8f0 0%, var(--cp-butter) 100%);
+  color: var(--cp-ink);
+  border: 1px solid rgb(180 150 160 / 30%);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 85%),
+    inset 0 -3px 0 rgb(165 125 145 / 14%),
+    0 6px 12px rgb(122 85 105 / 16%);
+  font-weight: 800;
+}
+html[data-art-style="clay-plush"] .pill.primary {
+  background: linear-gradient(180deg, #ffe4ee 0%, var(--cp-pink) 100%);
+}
+html[data-art-style="clay-plush"] .pill.dash {
+  background: linear-gradient(180deg, #f2ecff 0%, var(--cp-lilac) 100%);
+}
+html[data-art-style="clay-plush"] .pill:hover,
+html[data-art-style="clay-plush"] .pad:hover,
+html[data-art-style="clay-plush"] .big-card:hover {
+  transform: translateY(-2px) scale(1.02, 0.98);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 85%),
+    inset 0 -3px 0 rgb(165 125 145 / 14%),
+    0 10px 18px rgb(122 85 105 / 20%);
+}
+html[data-art-style="clay-plush"] .pill:active,
+html[data-art-style="clay-plush"] .pad:active {
+  transform: translateY(1px) scale(0.98, 1.02);
+}
+
+html[data-art-style="clay-plush"] .hud {
+  background: linear-gradient(180deg, #fffdf9 0%, #fbeedf 100%);
+  border: 1px solid rgb(180 150 160 / 26%);
+  border-radius: 22px;
+  box-shadow: inset 0 2px 0 #fff, 0 8px 18px rgb(122 85 105 / 14%);
+}
+html[data-art-style="clay-plush"] .hud-label { color: #8a7588; }
+html[data-art-style="clay-plush"] .hud-cell strong { color: #4a3550; }
+
+html[data-art-style="clay-plush"] .panel,
+html[data-art-style="clay-plush"] .big-card,
+html[data-art-style="clay-plush"] .hub-card,
+html[data-art-style="clay-plush"] .board,
+html[data-art-style="clay-plush"] .board-section,
+html[data-art-style="clay-plush"] .level-grid,
+html[data-art-style="clay-plush"] .dialog,
+html[data-art-style="clay-plush"] .reward-card,
+html[data-art-style="clay-plush"] .rec-item {
+  background: linear-gradient(180deg, #fffdf9 0%, #fdf1e6 100%);
+  border: 1px solid rgb(180 150 160 / 26%);
+  border-radius: 26px;
+  box-shadow: inset 0 2px 0 #fff, 0 10px 24px rgb(122 85 105 / 14%);
+}
+
+html[data-art-style="clay-plush"] .overlay {
+  background: rgb(74 58 80 / 32%);
+  backdrop-filter: blur(3px);
+}
+
+html[data-art-style="clay-plush"] .bar {
+  background: #f0e2ea;
+  border-radius: 999px;
+  box-shadow: inset 0 2px 4px rgb(122 85 105 / 18%);
+}
+html[data-art-style="clay-plush"] .bar > div {
+  background: linear-gradient(90deg, #b9e8ce, var(--cp-pink) 60%, var(--cp-lilac));
+}
+
+html[data-art-style="clay-plush"] .footer { color: #8a7588; }
+
+html[data-art-style="clay-plush"] :focus-visible {
+  outline: 3px solid #b98cff;
+  outline-offset: 3px;
+}
+
+html[data-art-style="clay-plush"] .art-bit {
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--cp-pink) 55%, #e8a8be 100%);
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 4px rgb(160 110 130 / 24%), 0 4px 8px rgb(122 85 105 / 18%);
+}
+html[data-art-style="clay-plush"] .art-bit:nth-child(2n) {
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--cp-lilac) 55%, #b9a4e0 100%);
+}
+html[data-art-style="clay-plush"] .art-bit:nth-child(3n) {
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--cp-butter) 55%, #e0c070 100%);
+}
+
+html[data-art-style="clay-plush"] .art-hint-toggle {
+  background: linear-gradient(180deg, #fff8f0 0%, var(--cp-butter) 100%);
+  color: var(--cp-ink);
+  border: 1px solid rgb(180 150 160 / 30%);
+  box-shadow: inset 0 2px 0 #fff, 0 6px 12px rgb(122 85 105 / 16%);
+}
+html[data-art-style="clay-plush"] .art-hint-panel {
+  background: linear-gradient(180deg, #fffdf9 0%, #fdf1e6 100%);
+  color: var(--cp-ink);
+  border: 1px solid rgb(180 150 160 / 26%);
+  border-radius: 26px;
+}
+html[data-art-style="clay-plush"] .art-hint-style { color: #8a5a6a; }
