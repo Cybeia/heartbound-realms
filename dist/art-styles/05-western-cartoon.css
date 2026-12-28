@@ -1,0 +1,137 @@
+/* Style 05 - Western Cartoon
+   Thick outlines, bouncy pills, saturated candy colour and squash on press. */
+html[data-art-style="western-cartoon"] {
+  --wc-outline: #3B2A2A;
+  --wc-red: #FF6F7D;
+  --wc-yellow: #FFD84D;
+  --wc-blue: #6EC6FF;
+  --wc-lime: #A8E67C;
+  --wc-grape: #B98CFF;
+  --wc-cream: #FFF6EC;
+}
+
+html[data-art-style="western-cartoon"] body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--wc-outline);
+  background-color: var(--wc-cream);
+  background-image:
+    radial-gradient(50rem 30rem at 100% -5%, rgb(255 216 77 / 38%), transparent 60%),
+    radial-gradient(44rem 28rem at -5% 100%, rgb(110 198 255 / 32%), transparent 58%),
+    radial-gradient(40rem 26rem at 50% 110%, rgb(168 230 124 / 28%), transparent 60%);
+}
+
+html[data-art-style="western-cartoon"] h1,
+html[data-art-style="western-cartoon"] h2,
+html[data-art-style="western-cartoon"] h3,
+html[data-art-style="western-cartoon"] h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 900;
+  color: var(--wc-outline);
+  text-shadow: 2px 2px 0 var(--wc-yellow);
+}
+
+html[data-art-style="western-cartoon"] .topbar {
+  background: var(--wc-cream);
+  border: 4px solid var(--wc-outline);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--wc-outline);
+}
+
+html[data-art-style="western-cartoon"] .brand p,
+html[data-art-style="western-cartoon"] .soft,
+html[data-art-style="western-cartoon"] .message {
+  color: #6a5151;
+}
+
+html[data-art-style="western-cartoon"] .pill,
+html[data-art-style="western-cartoon"] .pad,
+html[data-art-style="western-cartoon"] .close,
+html[data-art-style="western-cartoon"] .big-card,
+html[data-art-style="western-cartoon"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: var(--wc-yellow);
+  color: var(--wc-outline);
+  border: 3px solid var(--wc-outline);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--wc-outline);
+  font-weight: 900;
+}
+html[data-art-style="western-cartoon"] .pill.primary { background: var(--wc-red); color: #fff; }
+html[data-art-style="western-cartoon"] .pill.dash { background: var(--wc-lime); }
+html[data-art-style="western-cartoon"] .pill:hover,
+html[data-art-style="western-cartoon"] .pad:hover,
+html[data-art-style="western-cartoon"] .big-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 7px 0 var(--wc-outline);
+}
+html[data-art-style="western-cartoon"] .pill:active,
+html[data-art-style="western-cartoon"] .pad:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 2px 0 var(--wc-outline);
+}
+
+html[data-art-style="western-cartoon"] .hud {
+  background: var(--wc-yellow);
+  border: 4px solid var(--wc-outline);
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--wc-outline);
+}
+html[data-art-style="western-cartoon"] .hud-label { color: #6a5151; }
+html[data-art-style="western-cartoon"] .hud-cell strong { color: var(--wc-outline); font-weight: 900; }
+
+html[data-art-style="western-cartoon"] .panel,
+html[data-art-style="western-cartoon"] .big-card,
+html[data-art-style="western-cartoon"] .hub-card,
+html[data-art-style="western-cartoon"] .board,
+html[data-art-style="western-cartoon"] .board-section,
+html[data-art-style="western-cartoon"] .level-grid,
+html[data-art-style="western-cartoon"] .dialog,
+html[data-art-style="western-cartoon"] .reward-card,
+html[data-art-style="western-cartoon"] .rec-item {
+  background: var(--wc-cream);
+  border: 4px solid var(--wc-outline);
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--wc-outline);
+}
+
+html[data-art-style="western-cartoon"] .overlay {
+  background: rgb(59 42 42 / 35%);
+}
+
+html[data-art-style="western-cartoon"] .bar {
+  border: 3px solid var(--wc-outline);
+  background: #fff;
+  border-radius: 999px;
+}
+html[data-art-style="western-cartoon"] .bar > div {
+  background: repeating-linear-gradient(90deg, var(--wc-lime) 0 10px, #c6f2a8 10px 20px);
+}
+
+html[data-art-style="western-cartoon"] .footer { color: #6a5151; }
+
+html[data-art-style="western-cartoon"] :focus-visible {
+  outline: 3px solid var(--wc-grape);
+  outline-offset: 3px;
+}
+
+html[data-art-style="western-cartoon"] .art-bit {
+  background: var(--wc-red);
+  border: 2px solid var(--wc-outline);
+  border-radius: 60% 40% 55% 45%;
+}
+html[data-art-style="western-cartoon"] .art-bit:nth-child(2n) { background: var(--wc-blue); }
+html[data-art-style="western-cartoon"] .art-bit:nth-child(3n) { background: var(--wc-lime); }
+html[data-art-style="western-cartoon"] .art-bit:nth-child(4n) { background: var(--wc-grape); }
+
+html[data-art-style="western-cartoon"] .art-hint-toggle {
+  background: var(--wc-yellow);
+  color: var(--wc-outline);
+  border: 3px solid var(--wc-outline);
+  box-shadow: 0 4px 0 var(--wc-outline);
+}
+html[data-art-style="western-cartoon"] .art-hint-panel {
+  background: var(--wc-cream);
+  color: var(--wc-outline);
+  border: 4px solid var(--wc-outline);
+  border-radius: 26px;
+}
+html[data-art-style="western-cartoon"] .art-hint-style { color: #a04a56; }
