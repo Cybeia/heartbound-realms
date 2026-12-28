@@ -1,0 +1,177 @@
+/*
+ * Unni Web design tokens, now under the Cybeia umbrella.
+ * Shared across every site. Change values here, never in a site override,
+ * unless the site's function genuinely needs something different.
+ *
+ * Cybeia = cyber + gaia. Values follow the Cybeia brand kit (v3): warm cream
+ * and walnut by day, deep walnut by night, forest green accent, terracotta
+ * and mustard as warm highlights. Text and controls use the kit's accessible
+ * variants (see the brand kit's cybeia-a11y.css); core hues are for artwork.
+ * Variable names are unchanged on purpose: the games catalog and every page
+ * read them. The day/dusk/night mechanism in shared/site.js is unchanged;
+ * dusk is a warmer light interval between day and night.
+ * Type stays Fraunces/Nunito/Caveat: free, self-hosted, already bundled per
+ * site by shared/build.js. The kit's per-subsite commercial fonts are not
+ * adopted ($0 budget); the subsite bands carry each room's lettering.
+ */
+
+/* ---------- self-hosted type (SIL Open Font License 1.1) ------------------
+   Font files are copied from shared/assets/fonts into each site's dist/fonts
+   by shared/build.js (and into public/fonts by the research site's
+   sync-shared.js), so every site renders the same type with no network call. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-variable-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/caveat-500-normal-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Type */
+  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --font-mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+
+  /* Colour: the brand-kit day face. Cream ground, walnut ink. */
+  --color-cream: #F8ECDA;
+  --color-surface: #FFFAF2;
+  --color-blush: #F6DEC9;
+  --color-petal: #EFE3CE;
+  --color-petal-deep: #9C4A2C;
+  --color-rose: #C46846;
+  --color-rose-deep: #9C4A2C;
+  --color-gold: #7A5700;
+  --color-sage: #C8DCC6;
+  --color-sage-deep: #2E6B43;
+  --color-lavender: #E8DCC6;
+  --color-ink: #542A1E;
+  --color-ink-soft: #6E5A4C;
+  --color-plum: #542A1E;
+  --color-line: #E5D3BC;
+  --color-focus: #2E6B43;
+
+  /* The Cybeia layer: used for structure, labels and the studio chip. */
+  --color-moss: #2E6B43;
+  --color-teal: #9C4A2C;
+  --color-clay: #9C4A2C;
+  --gradient-brand: linear-gradient(#2E6B43, #2E6B43);
+
+  /* Space (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Depth */
+  --shadow-soft: 0 0.5rem 1.5rem rgb(84 42 30 / 8%);
+  --shadow-card: 0 0.125rem 0.5rem rgb(84 42 30 / 6%), 0 0.75rem 2rem rgb(84 42 30 / 10%);
+
+  /* Layout */
+  --shell: 68rem;
+}
+
+/* Night theme: deep walnut ground, cream ink, lit greens and warm clay. */
+:root[data-theme="night"] {
+  --color-cream: #261812;
+  --color-surface: #3A261D;
+  --color-blush: #4A3226;
+  --color-petal: #453328;
+  --color-petal-deep: #E6B850;
+  --color-rose: #E89474;
+  --color-rose-deep: #F5C6A5;
+  --color-gold: #E6B850;
+  --color-sage: #2F4233;
+  --color-sage-deep: #8FCBA0;
+  --color-lavender: #412B21;
+  --color-ink: #F8ECDA;
+  --color-ink-soft: #C9B5A6;
+  --color-plum: #F8ECDA;
+  --color-line: #523A2E;
+  --color-focus: #E6B850;
+  --color-moss: #6EB482;
+  --color-teal: #E89474;
+  --color-clay: #E89474;
+  --gradient-brand: linear-gradient(#6EB482, #6EB482);
+  --shadow-soft: 0 0.5rem 1.5rem rgb(0 0 0 / 28%);
+  --shadow-card: 0 0.125rem 0.5rem rgb(0 0 0 / 24%), 0 0.75rem 2rem rgb(0 0 0 / 28%);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-cream: #261812;
+    --color-surface: #3A261D;
+    --color-blush: #4A3226;
+    --color-petal: #453328;
+    --color-petal-deep: #E6B850;
+    --color-rose: #E89474;
+    --color-rose-deep: #F5C6A5;
+    --color-gold: #E6B850;
+    --color-sage: #2F4233;
+    --color-sage-deep: #8FCBA0;
+    --color-lavender: #412B21;
+    --color-ink: #F8ECDA;
+    --color-ink-soft: #C9B5A6;
+    --color-plum: #F8ECDA;
+    --color-line: #523A2E;
+    --color-focus: #E6B850;
+    --color-moss: #6EB482;
+    --color-teal: #E89474;
+    --color-clay: #E89474;
+    --gradient-brand: linear-gradient(#6EB482, #6EB482);
+    --shadow-soft: 0 0.5rem 1.5rem rgb(0 0 0 / 28%);
+    --shadow-card: 0 0.125rem 0.5rem rgb(0 0 0 / 24%), 0 0.75rem 2rem rgb(0 0 0 / 28%);
+    color-scheme: dark;
+  }
+}
+
+/* Dusk: a warm interval between the two, for the evening switch. */
+:root[data-theme="dusk"] {
+  --color-cream: #F3E3CC;
+  --color-surface: #FFFAF2;
+  --color-blush: #EEDFC8;
+  --color-petal: #E8DCC6;
+  --color-petal-deep: #9C4A2C;
+  --color-rose: #C46846;
+  --color-rose-deep: #9C4A2C;
+  --color-gold: #7A5700;
+  --color-sage: #DCE8D4;
+  --color-sage-deep: #2E6B43;
+  --color-lavender: #EBDCC4;
+  --color-ink: #542A1E;
+  --color-ink-soft: #6E5A4C;
+  --color-plum: #542A1E;
+  --color-line: #E0C8A8;
+  --color-focus: #2E6B43;
+  --color-moss: #2E6B43;
+  --color-teal: #9C4A2C;
+  --color-clay: #9C4A2C;
+  --gradient-brand: linear-gradient(#2E6B43, #2E6B43);
+  --shadow-soft: 0 0.5rem 1.5rem rgb(84 42 30 / 8%);
+  --shadow-card: 0 0.125rem 0.5rem rgb(84 42 30 / 6%), 0 0.75rem 2rem rgb(84 42 30 / 10%);
+  color-scheme: light;
+}
