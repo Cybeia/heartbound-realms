@@ -1,0 +1,9 @@
+{
+  "key": "heartboundrealms",
+  "title": "Heartbound Realms - a cozy Valkyrie village",
+  "description": "Play Heartbound Realms: a cozy Valkyrie village simulation. What it is, how to play, what's inside, screenshots, changes, news and the archived previous build.",
+  "verifySkip": [
+    "play/",
+    "archive/"
+  ]
+}
