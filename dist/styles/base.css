@@ -1,0 +1,722 @@
+/*
+ * Shared base styling for every Unni site.
+ * Site-specific rules belong in sites/<name>/styles/site.css, with a reason.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --vine: #7D9B84;
+  --vine-leaf: rgb(52 128 78 / 22%);
+}
+
+:root[data-theme="night"] {
+  --vine: #7FB069;
+  --vine-leaf: rgb(110 180 130 / 18%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --vine: #7FB069;
+    --vine-leaf: rgb(110 180 130 / 18%);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background:
+    radial-gradient(60rem 38rem at 10% -8%, color-mix(in srgb, var(--color-petal) 70%, transparent) 0%, transparent 62%),
+    radial-gradient(48rem 30rem at 92% 8%, color-mix(in srgb, var(--color-blush) 75%, transparent) 0%, transparent 58%),
+    radial-gradient(42rem 26rem at 50% 110%, color-mix(in srgb, var(--color-sage) 55%, transparent) 0%, transparent 60%),
+    var(--color-cream);
+  background-attachment: fixed;
+}
+
+/* Hanging plants + petals: decorative, never blocks interaction.
+   z-index -1 inside body's isolated stacking context keeps them above the
+   page background but behind every piece of content, on every site. */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.site-bg-plants {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(180px, 24vw);
+  opacity: 0.9;
+}
+
+.petal-field {
+  position: absolute;
+  inset: 0;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  width: 10px;
+  height: 14px;
+  border-radius: 60% 40% 55% 45%;
+  opacity: 0.5;
+  animation: petal-fall 14s linear infinite;
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.38; }
+  100% { transform: translate3d(-36px, 104vh, 0) rotate(320deg); opacity: 0; }
+}
+
+:root[data-theme="night"] body {
+  background:
+    radial-gradient(70rem 42rem at 14% -12%, rgb(123 211 137 / 18%) 0%, transparent 62%),
+    radial-gradient(55rem 34rem at 104% 8%, rgb(79 209 197 / 12%) 0%, transparent 58%),
+    radial-gradient(48rem 30rem at 50% 112%, rgb(232 193 92 / 8%) 0%, transparent 60%),
+    linear-gradient(180deg, #14231b 0%, #0e1a14 48%, #09120d 100%);
+  background-attachment: fixed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body {
+    background:
+      radial-gradient(70rem 42rem at 14% -12%, rgb(123 211 137 / 18%) 0%, transparent 62%),
+      radial-gradient(55rem 34rem at 104% 8%, rgb(79 209 197 / 12%) 0%, transparent 58%),
+      radial-gradient(48rem 30rem at 50% 112%, rgb(232 193 92 / 8%) 0%, transparent 60%),
+      linear-gradient(180deg, #14231b 0%, #0e1a14 48%, #09120d 100%);
+    background-attachment: fixed;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-bg-plants { height: 110px; opacity: 0.7; }
+  .petal:nth-child(n + 3) { display: none; }
+}
+
+main {
+  flex: 1;
+  padding-block: var(--space-5) var(--space-6);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-plum);
+  line-height: 1.15;
+  margin: 0 0 var(--space-2);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--color-sage-deep);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -100%;
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-cream) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-moss) 70%, transparent) 30%,
+    color-mix(in srgb, var(--color-teal) 70%, transparent) 70%,
+    transparent 100%
+  );
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: 0.65rem;
+  min-height: 3.5rem;
+}
+
+.header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-inline-start: auto;
+  flex: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-plum);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--color-teal);
+}
+
+.brand-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-moss);
+  background: var(--color-surface);
+  flex: none;
+}
+
+.brand-name { line-height: 1; }
+.brand-at { color: var(--color-muted, var(--color-ink-soft)); margin-inline: 0.1rem; }
+.brand-site { color: var(--color-teal); }
+
+/* Brand kit: Root-Y wordmark in the header and the per-subsite band under
+   it, each in light/dark variants swapped by theme (day/dusk = light). */
+.brand-logo { display: block; width: 6rem; height: auto; flex: none; }
+/* The band background runs edge to edge under the header; the artwork
+   itself stays aligned to the content column (.band-inner). The per-band
+   background colors come from bandHtml() in shared/build.js. */
+.subsite-band { background: var(--band-bg-light, #F8ECDA); line-height: 0; }
+:root[data-theme="night"] .subsite-band { background: var(--band-bg-dark, #261812); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .subsite-band { background: var(--band-bg-dark, #261812); }
+}
+.subsite-band .band-inner { padding-top: var(--space-4); }
+.subsite-band img { width: 100%; height: auto; }
+.band-dark { display: none; }
+:root[data-theme="night"] .band-dark { display: block; }
+:root[data-theme="night"] .band-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .band-light { display: none; }
+  :root:not([data-theme]) .band-dark { display: block; }
+}
+/* On narrow phones the band's lettering goes too small to read (brand kit
+   guidance): the wordmark and the page's own heading carry the name. */
+@media (max-width: 640px) {
+  .subsite-band { display: none; }
+}
+
+.studio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-sage-deep);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.studio-chip:hover {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.25rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-soft);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-link:hover {
+  background: color-mix(in srgb, var(--color-sage) 55%, transparent);
+  color: var(--color-plum);
+}
+
+.nav-link[aria-current="page"] {
+  background: var(--color-sage-deep);
+  color: var(--color-cream);
+  box-shadow: none;
+  font-weight: 800;
+}
+
+/* The Storybook Games get one plain nav link to their hub; there is no
+   dropdown to style. shared/build.js navHtml() owns the markup. */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-soft);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-switch button svg {
+  display: block;
+}
+
+.theme-switch button:hover {
+  color: var(--color-plum);
+  background: color-mix(in srgb, var(--color-sage) 45%, transparent);
+}
+
+.theme-switch button[aria-pressed="true"] {
+  background: var(--color-sage);
+  color: var(--color-plum);
+}
+
+@media (max-width: 900px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .header-right {
+    order: 1;
+    margin-inline-start: auto;
+  }
+  .site-nav {
+    order: 2;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-name { font-size: 0.95rem; }
+  .theme-switch button { width: 2rem; height: 2rem; }
+}
+
+/* Cards and common blocks */
+
+.card {
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.card + .card {
+  margin-top: var(--space-4);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-moss);
+}
+
+.lede {
+  max-width: 65ch;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  color: var(--color-ink-soft);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.stack > * + * {
+  margin-top: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Buttons: the Hollow Bloom primary, shared by every site. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.65rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-teal) 55%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--gradient-brand);
+  color: var(--color-cream);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0.5rem 1.4rem color-mix(in srgb, var(--color-teal) 22%, transparent);
+  transition: transform 160ms ease, filter 160ms ease, color 160ms ease;
+}
+
+.button:hover {
+  filter: brightness(1.07);
+  color: var(--color-cream);
+  transform: translateY(-1px);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--color-sage-deep);
+  border-color: var(--color-line);
+  box-shadow: none;
+}
+
+.button-ghost:hover {
+  background: color-mix(in srgb, var(--color-sage) 45%, transparent);
+  color: var(--color-plum);
+}
+
+.button-kofi {
+  background: var(--color-rose);
+  color: #fff;
+}
+
+.button-kofi:hover {
+  background: var(--color-rose-deep);
+}
+
+.button-kofi {
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+
+.button-kofi:hover {
+  background: transparent;
+}
+
+.button-kofi img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+.kofi-header-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kofi-header-link img {
+  display: block;
+}
+
+/* Tags */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--color-moss) 25%, var(--color-line));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-sage) 45%, transparent);
+  color: var(--color-sage-deep);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* Footer */
+
+.site-footer {
+  position: relative;
+  padding-block: var(--space-4);
+  background: color-mix(in srgb, var(--color-surface) 62%, transparent);
+  border-top: 1px solid var(--color-line);
+}
+
+/* The same quiet signal as the header, mirrored at the foot of the page. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-moss) 65%, transparent) 30%,
+    color-mix(in srgb, var(--color-teal) 65%, transparent) 70%,
+    transparent 100%
+  );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.footer-note {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--color-teal);
+  text-decoration: underline;
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Consent ---------- */
+
+.consent {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  box-shadow: 0 -12px 30px rgb(0 0 0 / 18%);
+  backdrop-filter: blur(14px);
+}
+
+.consent-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: min(100%, var(--shell));
+  margin-inline: auto;
+}
+
+.consent-text {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--color-ink-soft);
+  font-size: 0.88rem;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 620px) {
+  .consent-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.sister-favs{margin:6px 0 10px;font-size:.92rem;opacity:.85}
+
+/* ---------- AdSense placements ---------- */
+
+/* Vertical side rails sit in the outer margins on wide screens only, so they
+   never cover .shell, navigation or content. */
+.ad-rails {
+  display: none;
+}
+
+.ad-rail {
+  position: fixed;
+  top: 7rem;
+  z-index: 2;
+  width: 160px;
+}
+
+.ad-rail-left {
+  left: max(1rem, calc((100vw - var(--shell)) / 2 - 180px));
+}
+
+.ad-rail-right {
+  right: max(1rem, calc((100vw - var(--shell)) / 2 - 180px));
+}
+
+.ad-rail .ad-vert-bar {
+  width: 160px;
+}
+
+@media (min-width: 1600px) {
+  .ad-rails {
+    display: block;
+  }
+}
+
+/* Footer rectangle: aligned with the content shell, above the footer. */
+.ad-footer {
+  width: min(100% - 2.5rem, var(--shell), 970px);
+  margin: 2.5rem auto 1rem;
+}
+
+.ad-footer .ad-horizontal {
+  width: 100%;
+}
