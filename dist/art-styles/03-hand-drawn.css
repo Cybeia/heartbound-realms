@@ -1,0 +1,143 @@
+/* Style 03 - Hand-Drawn 2D
+   Wobbly pencil lines, crayon fills, paper grain and margin doodles. */
+html[data-art-style="hand-drawn"] {
+  --hd-paper: #F7EBD7;
+  --hd-pencil: #5A5058;
+  --hd-red: #E8707A;
+  --hd-orange: #F0883E;
+  --hd-green: #8FC98A;
+  --hd-blue: #A9D3F0;
+}
+
+html[data-art-style="hand-drawn"] body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--hd-pencil);
+  background-color: var(--hd-paper);
+  background-image:
+    radial-gradient(rgb(90 80 88 / 7%) 0.7px, transparent 1px),
+    radial-gradient(60rem 30rem at 90% -10%, rgb(169 211 240 / 30%), transparent 60%),
+    radial-gradient(50rem 26rem at 0% 100%, rgb(143 201 138 / 22%), transparent 55%);
+  background-size: 18px 18px, 100% 100%, 100% 100%;
+}
+
+html[data-art-style="hand-drawn"] h1,
+html[data-art-style="hand-drawn"] h2,
+html[data-art-style="hand-drawn"] h3,
+html[data-art-style="hand-drawn"] h4 {
+  font-family: "Caveat", "Segoe Script", cursive;
+  font-weight: 500;
+  font-size: 1.15em;
+  color: var(--hd-pencil);
+  letter-spacing: 0.01em;
+}
+
+html[data-art-style="hand-drawn"] .topbar {
+  background: rgb(255 250 242 / 82%);
+  border: 2px solid var(--hd-pencil);
+  border-radius: 22px 18px 24px 16px / 18px 24px 16px 22px;
+  box-shadow: 3px 4px 0 rgb(90 80 88 / 18%);
+}
+
+html[data-art-style="hand-drawn"] .brand p,
+html[data-art-style="hand-drawn"] .soft,
+html[data-art-style="hand-drawn"] .message {
+  color: #6d626d;
+}
+
+html[data-art-style="hand-drawn"] .pill,
+html[data-art-style="hand-drawn"] .pad,
+html[data-art-style="hand-drawn"] .close,
+html[data-art-style="hand-drawn"] .big-card,
+html[data-art-style="hand-drawn"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: #fffaf2;
+  color: var(--hd-pencil);
+  border: 2px solid var(--hd-pencil);
+  border-radius: 16px 20px 14px 22px / 20px 14px 22px 16px;
+  box-shadow: 2px 3px 0 rgb(90 80 88 / 22%);
+  font-weight: 700;
+}
+html[data-art-style="hand-drawn"] .pill:nth-child(3n),
+html[data-art-style="hand-drawn"] .pad:nth-child(3n) {
+  transform: rotate(-1deg);
+}
+html[data-art-style="hand-drawn"] .pill:nth-child(4n),
+html[data-art-style="hand-drawn"] .pad:nth-child(4n) {
+  transform: rotate(1.2deg);
+}
+html[data-art-style="hand-drawn"] .pill.primary { background: #fbd9dd; }
+html[data-art-style="hand-drawn"] .pill.dash { background: #d9f0d7; }
+html[data-art-style="hand-drawn"] .pill:hover,
+html[data-art-style="hand-drawn"] .pad:hover,
+html[data-art-style="hand-drawn"] .big-card:hover {
+  transform: rotate(-1deg) translateY(-2px);
+  box-shadow: 3px 5px 0 rgb(90 80 88 / 26%);
+}
+
+html[data-art-style="hand-drawn"] .hud {
+  background: rgb(255 250 242 / 80%);
+  border: 2px solid var(--hd-pencil);
+  border-radius: 20px 16px 22px 14px / 16px 22px 14px 20px;
+  box-shadow: 3px 3px 0 rgb(90 80 88 / 16%);
+}
+html[data-art-style="hand-drawn"] .hud-label { color: #776a75; }
+html[data-art-style="hand-drawn"] .hud-cell strong { color: var(--hd-pencil); }
+
+html[data-art-style="hand-drawn"] .panel,
+html[data-art-style="hand-drawn"] .big-card,
+html[data-art-style="hand-drawn"] .hub-card,
+html[data-art-style="hand-drawn"] .board,
+html[data-art-style="hand-drawn"] .board-section,
+html[data-art-style="hand-drawn"] .level-grid,
+html[data-art-style="hand-drawn"] .dialog,
+html[data-art-style="hand-drawn"] .reward-card,
+html[data-art-style="hand-drawn"] .rec-item {
+  background: #fffaf1;
+  border: 2px solid var(--hd-pencil);
+  border-radius: 24px 18px 26px 16px / 18px 26px 16px 24px;
+  box-shadow: 3px 4px 0 rgb(90 80 88 / 18%);
+}
+
+html[data-art-style="hand-drawn"] .overlay {
+  background: rgb(90 80 88 / 32%);
+}
+
+html[data-art-style="hand-drawn"] .bar {
+  border: 2px solid var(--hd-pencil);
+  background: #fffaf1;
+  border-radius: 999px;
+}
+html[data-art-style="hand-drawn"] .bar > div {
+  background: repeating-linear-gradient(45deg, var(--hd-green) 0 5px, #b4ddb0 5px 10px);
+}
+
+html[data-art-style="hand-drawn"] .footer { color: #776a75; }
+
+html[data-art-style="hand-drawn"] :focus-visible {
+  outline: 3px dashed var(--hd-red);
+  outline-offset: 3px;
+}
+
+html[data-art-style="hand-drawn"] .art-bit::before {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--hd-red);
+  content: "✧";
+}
+html[data-art-style="hand-drawn"] .art-bit:nth-child(2n)::before { content: "♡"; color: var(--hd-orange); }
+html[data-art-style="hand-drawn"] .art-bit:nth-child(3n)::before { content: "✦"; color: var(--hd-green); }
+html[data-art-style="hand-drawn"] .art-bit { width: auto; height: auto; background: none; }
+
+html[data-art-style="hand-drawn"] .art-hint-toggle {
+  background: #fffaf2;
+  color: var(--hd-pencil);
+  border: 2px solid var(--hd-pencil);
+  border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px;
+  box-shadow: 2px 3px 0 rgb(90 80 88 / 22%);
+}
+html[data-art-style="hand-drawn"] .art-hint-panel {
+  background: #fffaf1;
+  color: var(--hd-pencil);
+  border: 2px solid var(--hd-pencil);
+  border-radius: 24px 18px 26px 16px / 18px 26px 16px 24px;
+}
+html[data-art-style="hand-drawn"] .art-hint-style { color: #8a5a60; }
