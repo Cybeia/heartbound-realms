@@ -1,0 +1,48 @@
+{
+  "fetchedUtc": "2026-12-06T20:13:14.536Z",
+  "license": "SIL Open Font License 1.1",
+  "results": [
+    {
+      "family": "Fraunces",
+      "weight": "400 700",
+      "style": "normal",
+      "file": "fraunces-400-700-normal-latin.woff2",
+      "bytes": 67304
+    },
+    {
+      "family": "Nunito",
+      "weight": "400",
+      "style": "normal",
+      "file": "nunito-400-normal-latin.woff2",
+      "bytes": 39128
+    },
+    {
+      "family": "Nunito",
+      "weight": "600",
+      "style": "normal",
+      "file": "nunito-600-normal-latin.woff2",
+      "bytes": 39128
+    },
+    {
+      "family": "Nunito",
+      "weight": "700",
+      "style": "normal",
+      "file": "nunito-700-normal-latin.woff2",
+      "bytes": 39128
+    },
+    {
+      "family": "Nunito",
+      "weight": "800",
+      "style": "normal",
+      "file": "nunito-800-normal-latin.woff2",
+      "bytes": 39128
+    },
+    {
+      "family": "Caveat",
+      "weight": "500",
+      "style": "normal",
+      "file": "caveat-500-normal-latin.woff2",
+      "bytes": 50904
+    }
+  ]
+}
