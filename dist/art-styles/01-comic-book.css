@@ -1,0 +1,154 @@
+/* Style 01 - Comic Book (Cute Pop-Art)
+   Bold ink outlines, halftone dots, caption boxes and sticker buttons. */
+html[data-art-style="comic-book"] {
+  --comic-ink: #2B2D5B;
+  --comic-paper: #FFF6EC;
+  --comic-pink: #FF8FC7;
+  --comic-yellow: #FFE45E;
+  --comic-cyan: #7FD6E8;
+  --comic-shadow: 5px 5px 0 var(--comic-ink);
+}
+
+html[data-art-style="comic-book"] body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--comic-ink);
+  background-color: var(--comic-paper);
+  background-image:
+    radial-gradient(rgb(43 45 91 / 12%) 0.8px, transparent 1px),
+    linear-gradient(180deg, rgb(255 228 94 / 22%), transparent 45%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+html[data-art-style="comic-book"] h1,
+html[data-art-style="comic-book"] h2,
+html[data-art-style="comic-book"] h3,
+html[data-art-style="comic-book"] h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 900;
+  color: var(--comic-ink);
+  letter-spacing: 0.01em;
+  text-shadow: 2px 2px 0 var(--comic-yellow);
+}
+
+html[data-art-style="comic-book"] .topbar {
+  background: #fff;
+  border: 3px solid var(--comic-ink);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: var(--comic-shadow);
+}
+
+html[data-art-style="comic-book"] .brand p,
+html[data-art-style="comic-book"] .soft,
+html[data-art-style="comic-book"] .message {
+  color: #4a4c7a;
+}
+
+html[data-art-style="comic-book"] .pill,
+html[data-art-style="comic-book"] .pad,
+html[data-art-style="comic-book"] .close,
+html[data-art-style="comic-book"] .big-card,
+html[data-art-style="comic-book"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: var(--comic-yellow);
+  color: var(--comic-ink);
+  border: 2px solid var(--comic-ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--comic-ink);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+html[data-art-style="comic-book"] .pill.primary { background: var(--comic-pink); }
+html[data-art-style="comic-book"] .pill.dash { background: var(--comic-cyan); }
+html[data-art-style="comic-book"] .pill:hover,
+html[data-art-style="comic-book"] .pad:hover,
+html[data-art-style="comic-book"] .big-card:hover,
+html[data-art-style="comic-book"] button:not(.art-hint-toggle):not(.art-hint-close):hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--comic-ink);
+}
+html[data-art-style="comic-book"] .pill:active,
+html[data-art-style="comic-book"] .pad:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--comic-ink);
+}
+
+html[data-art-style="comic-book"] .hud {
+  background: #fff3c4;
+  border: 3px solid var(--comic-ink);
+  border-radius: 14px 14px 14px 4px;
+  box-shadow: var(--comic-shadow);
+}
+html[data-art-style="comic-book"] .hud-label {
+  color: var(--comic-ink);
+  letter-spacing: 0.12em;
+}
+html[data-art-style="comic-book"] .hud-cell strong {
+  color: var(--comic-ink);
+  font-weight: 900;
+}
+
+html[data-art-style="comic-book"] .panel,
+html[data-art-style="comic-book"] .big-card,
+html[data-art-style="comic-book"] .hub-card,
+html[data-art-style="comic-book"] .board,
+html[data-art-style="comic-book"] .board-section,
+html[data-art-style="comic-book"] .level-grid,
+html[data-art-style="comic-book"] .dialog,
+html[data-art-style="comic-book"] .reward-card,
+html[data-art-style="comic-book"] .rec-item {
+  background: #fff;
+  border: 3px solid var(--comic-ink);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: var(--comic-shadow);
+}
+
+html[data-art-style="comic-book"] .overlay {
+  background: rgb(43 45 91 / 38%);
+  background-image: radial-gradient(rgb(255 255 255 / 22%) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+html[data-art-style="comic-book"] .bar {
+  border: 2px solid var(--comic-ink);
+  background: #fff;
+}
+html[data-art-style="comic-book"] .bar > div {
+  background: repeating-linear-gradient(45deg, var(--comic-pink) 0 6px, #ffb3d6 6px 12px);
+}
+
+html[data-art-style="comic-book"] .footer {
+  color: #4a4c7a;
+  font-style: italic;
+}
+
+html[data-art-style="comic-book"] :focus-visible {
+  outline: 3px solid var(--comic-pink);
+  outline-offset: 3px;
+}
+
+html[data-art-style="comic-book"] .art-bit {
+  background: var(--comic-pink);
+  border: 2px solid var(--comic-ink);
+  border-radius: 50%;
+}
+html[data-art-style="comic-book"] .art-bit:nth-child(3n) {
+  background: var(--comic-yellow);
+  border-radius: 2px;
+}
+html[data-art-style="comic-book"] .art-bit:nth-child(4n) {
+  background: var(--comic-cyan);
+}
+
+html[data-art-style="comic-book"] .art-hint-toggle {
+  background: var(--comic-yellow);
+  color: var(--comic-ink);
+  border-color: var(--comic-ink);
+  box-shadow: 4px 4px 0 var(--comic-ink);
+}
+html[data-art-style="comic-book"] .art-hint-panel {
+  background: #fff;
+  color: var(--comic-ink);
+  border: 3px solid var(--comic-ink);
+  border-radius: 16px 16px 16px 4px;
+}
+html[data-art-style="comic-book"] .art-hint-style { color: #8a3b62; }
+html[data-art-style="comic-book"] .art-hint-close { border-color: var(--comic-ink); }
