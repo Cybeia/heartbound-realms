@@ -1,0 +1,145 @@
+/* Style 04 - Anime / Chibi
+   Glossy highlights, soft bloom, sparkles and pastel light. */
+html[data-art-style="anime-chibi"] {
+  --ac-sakura: #FFC1D9;
+  --ac-sky: #A9D8FF;
+  --ac-mint: #C5F0DA;
+  --ac-lilac: #D9C7FF;
+  --ac-honey: #FFE7A3;
+  --ac-eye: #4A4E8A;
+}
+
+html[data-art-style="anime-chibi"] body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--ac-eye);
+  background-color: #fff7fb;
+  background-image:
+    radial-gradient(40rem 26rem at 10% -8%, rgb(255 193 217 / 55%), transparent 62%),
+    radial-gradient(36rem 24rem at 105% 8%, rgb(169 216 255 / 48%), transparent 60%),
+    radial-gradient(34rem 22rem at 50% 108%, rgb(217 199 255 / 42%), transparent 60%),
+    linear-gradient(180deg, #fffafd 0%, #fdf2fa 55%, #f3f0ff 100%);
+}
+
+html[data-art-style="anime-chibi"] h1,
+html[data-art-style="anime-chibi"] h2,
+html[data-art-style="anime-chibi"] h3,
+html[data-art-style="anime-chibi"] h4 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: #463a78;
+  letter-spacing: -0.01em;
+}
+
+html[data-art-style="anime-chibi"] .topbar {
+  background: rgb(255 255 255 / 78%);
+  border: 1px solid rgb(217 199 255 / 80%);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgb(74 78 138 / 14%), 0 0 24px rgb(255 193 217 / 35%);
+  backdrop-filter: blur(10px);
+}
+
+html[data-art-style="anime-chibi"] .brand p,
+html[data-art-style="anime-chibi"] .soft,
+html[data-art-style="anime-chibi"] .message {
+  color: #6a628f;
+}
+
+html[data-art-style="anime-chibi"] .pill,
+html[data-art-style="anime-chibi"] .pad,
+html[data-art-style="anime-chibi"] .close,
+html[data-art-style="anime-chibi"] .big-card,
+html[data-art-style="anime-chibi"] button:not(.art-hint-toggle):not(.art-hint-close) {
+  background: linear-gradient(160deg, #ffffff 0%, #ffe6f1 55%, #f3e6ff 100%);
+  color: var(--ac-eye);
+  border: 1px solid rgb(255 193 217 / 90%);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgb(74 78 138 / 14%), inset 0 1px 0 #fff;
+  font-weight: 800;
+}
+html[data-art-style="anime-chibi"] .pill.primary {
+  background: linear-gradient(160deg, #ffd7e6 0%, #ffc1d9 55%, #e6d2ff 100%);
+}
+html[data-art-style="anime-chibi"] .pill.dash {
+  background: linear-gradient(160deg, #d9f6e8 0%, #c5f0da 60%, #d9f0ff 100%);
+}
+html[data-art-style="anime-chibi"] .pill:hover,
+html[data-art-style="anime-chibi"] .pad:hover,
+html[data-art-style="anime-chibi"] .big-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgb(74 78 138 / 18%), 0 0 18px rgb(255 193 217 / 55%);
+}
+
+html[data-art-style="anime-chibi"] .hud {
+  background: rgb(255 255 255 / 80%);
+  border: 1px solid rgb(217 199 255 / 80%);
+  border-radius: 20px;
+  box-shadow: 0 8px 22px rgb(74 78 138 / 12%);
+}
+html[data-art-style="anime-chibi"] .hud-label { color: #756c9a; }
+html[data-art-style="anime-chibi"] .hud-cell strong { color: #463a78; }
+
+html[data-art-style="anime-chibi"] .panel,
+html[data-art-style="anime-chibi"] .big-card,
+html[data-art-style="anime-chibi"] .hub-card,
+html[data-art-style="anime-chibi"] .board,
+html[data-art-style="anime-chibi"] .board-section,
+html[data-art-style="anime-chibi"] .level-grid,
+html[data-art-style="anime-chibi"] .dialog,
+html[data-art-style="anime-chibi"] .reward-card,
+html[data-art-style="anime-chibi"] .rec-item {
+  background: rgb(255 255 255 / 85%);
+  border: 1px solid rgb(217 199 255 / 75%);
+  border-radius: 22px;
+  box-shadow: 0 10px 26px rgb(74 78 138 / 12%);
+}
+
+html[data-art-style="anime-chibi"] .overlay {
+  background: rgb(74 78 138 / 30%);
+  backdrop-filter: blur(3px);
+}
+
+html[data-art-style="anime-chibi"] .bar {
+  background: #f3e8fb;
+  border-radius: 999px;
+}
+html[data-art-style="anime-chibi"] .bar > div {
+  background: linear-gradient(90deg, var(--ac-mint), var(--ac-sakura) 60%, var(--ac-lilac));
+}
+
+html[data-art-style="anime-chibi"] .footer { color: #756c9a; }
+
+html[data-art-style="anime-chibi"] :focus-visible {
+  outline: 3px solid #b98cff;
+  outline-offset: 3px;
+}
+
+html[data-art-style="anime-chibi"] .art-bit {
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--ac-sakura) 45%, transparent 72%);
+  border-radius: 50%;
+  filter: blur(0.4px);
+  animation-name: art-twinkle;
+}
+html[data-art-style="anime-chibi"] .art-bit:nth-child(2n) {
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--ac-lilac) 45%, transparent 72%);
+}
+html[data-art-style="anime-chibi"] .art-bit:nth-child(3n) {
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--ac-sky) 45%, transparent 72%);
+}
+@keyframes art-twinkle {
+  0%, 100% { transform: scale(0.75); opacity: 0.35; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+html[data-art-style="anime-chibi"] .art-hint-toggle {
+  background: linear-gradient(160deg, #fff 0%, #ffe6f1 55%, #f3e6ff 100%);
+  color: var(--ac-eye);
+  border: 1px solid rgb(255 193 217 / 90%);
+  box-shadow: 0 8px 20px rgb(74 78 138 / 18%);
+}
+html[data-art-style="anime-chibi"] .art-hint-panel {
+  background: rgb(255 255 255 / 92%);
+  color: var(--ac-eye);
+  border: 1px solid rgb(217 199 255 / 80%);
+  border-radius: 22px;
+}
+html[data-art-style="anime-chibi"] .art-hint-style { color: #a05f86; }
